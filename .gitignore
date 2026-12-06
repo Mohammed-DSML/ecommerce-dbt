@@ -1,0 +1,21 @@
+
+# dbt generated files
+target/
+dbt_packages/
+logs/
+
+# Local database
+*.duckdb
+*.db
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment and credentials
+.env
+profiles.yml
+
+# OS files
+.DS_Store
+Thumbs.db

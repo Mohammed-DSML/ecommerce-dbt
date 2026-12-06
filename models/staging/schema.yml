@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_customers
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+  - name: stg_order_items
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+      - name: price
+        tests:
+          - not_null
+  - name: stg_orders
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+  - name: stg_payments
+    columns:
+      - name: payment_value
+        tests:
+          - not_null
+  - name: stg_products
+    columns:
+      - name: product_id
+        tests:
+          - not_null 
+  - name: fct_orders
+    description: "One row per order, enriched with item count and total revenue."
+    columns:
+      - name: order_id
+        description: "Primary key — the order's unique identifier from the raw dataset."
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Identifier of the customer who placed the order."
+      - name: order_status
+        description: "Lifecycle status of the order (delivered, shipped, canceled, ...)."
+      - name: item_count
+        description: "Number of items in the order, counted from order items."
+      - name: total_revenue
+        description: "Sum of all payment values for this order, in BRL. NULL when the order has no payment rows."
+      
+      
+
